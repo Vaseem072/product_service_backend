@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: no
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: true         # ✅ Allows root login with no password
+      MYSQL_DATABASE: Test
+      MYSQL_USER: vaseem
+      MYSQL_PASSWORD: root123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  springboot-app:
+    build: .  # Build an image from current directory's Dockerfile
+    container_name: springboot-app
+    restart: no
+    depends_on:
+      - mysql
+    environment:
+      db_url: jdbc:mysql://mysql:3306/Test
+      db_username: vaseem
+      db_password: root123
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

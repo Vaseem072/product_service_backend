@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: ${db_url:jdbc:postgresql://localhost:5432/Test}
+    username: ${db_username}
+    password: ${db_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  devtools:
+    restart:
+      enabled: true
+  application:
+    name: product service
