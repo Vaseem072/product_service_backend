@@ -12,6 +12,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.actuate.autoconfigure.wavefront.WavefrontProperties;
 import org.springframework.http.HttpStatus;
@@ -30,7 +31,7 @@ import java.util.UUID;
 @RequestMapping("/api/product")
 @CrossOrigin
 public class ProductController {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ProductController.class);
+    private static final Logger log = LoggerFactory.getLogger(ProductController.class);
     private final ProductService productService;
 
     @GetMapping(value = "/getAll",produces = MediaType.APPLICATION_JSON_VALUE)
